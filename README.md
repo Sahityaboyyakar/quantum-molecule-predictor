@@ -1,4 +1,3 @@
-@"
 # Quantum Molecule Predictor
 
 Compares a classical Ridge regression baseline against a 4-qubit PennyLane quantum circuit on synthetic molecular descriptors.
@@ -14,4 +13,4 @@ python -m venv .venv
 pip install numpy scikit-learn pennylane
 python run.py
 ~~~
-"@ | Out-File -FilePath README.md -Encoding utf8
+| Out-File -FilePath README.md -Encoding utf8
