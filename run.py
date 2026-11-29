@@ -28,8 +28,16 @@ def metrics(y_true, y_pred):
     }
 
 
-def evaluate_quantum_layout(X_train_q, X_test_q, y_train, y_test, entangler: str = "cnot"):
-    dev = qml.device("default.qubit", wires=4)
+def evaluate_quantum_layout(
+    X_train_q,
+    X_test_q,
+    y_train,
+    y_test,
+    entangler: str = "cnot",
+    shots: int | None = None,
+    seed: int = 42,
+):
+    dev = qml.device("default.qubit", wires=4, shots=shots, seed=seed)
 
     @qml.qnode(dev)
     def quantum_circuit(features):
@@ -74,17 +82,21 @@ def run_experiment():
 
     q_cnot_m = evaluate_quantum_layout(X_train_q, X_test_q, y_train, y_test, entangler="cnot")
     q_cz_m = evaluate_quantum_layout(X_train_q, X_test_q, y_train, y_test, entangler="cz")
+    q_cnot_500_m = evaluate_quantum_layout(
+        X_train_q, X_test_q, y_train, y_test, entangler="cnot", shots=500, seed=42
+    )
 
     summary = {
         "ridge": ridge_m,
         "random_forest": rf_m,
         "quantum_ridge_cnot": q_cnot_m,
         "quantum_ridge_cz": q_cz_m,
+        "quantum_ridge_cnot_500shots": q_cnot_500_m,
     }
     Path("results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     for name, m in summary.items():
-        print(f"{name:20s} -> RMSE: {m['rmse']} | R2: {m['r2']}")
+        print(f"{name:28s} -> RMSE: {m['rmse']} | R2: {m['r2']}")
 
 
 if __name__ == "__main__":

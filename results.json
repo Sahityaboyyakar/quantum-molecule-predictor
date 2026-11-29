@@ -14,5 +14,9 @@
   "quantum_ridge_cz": {
     "rmse": 0.8325,
     "r2": 0.5601
+  },
+  "quantum_ridge_cnot_500shots": {
+    "rmse": 0.8248,
+    "r2": 0.5682
   }
 }
